@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug AmazonSearchProduct (main)",
+      "request": "launch",
+      "mainClass": "com.learn.amazon.AmazonSearchProduct",
+      "projectName": "firstcry-automation",
+      "shortenCommandLine": "argfile",
+      "preLaunchTask": "maven-test-compile"
+    },
+    {
+      "type": "java",
+      "name": "Attach to Java (port 5005)",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005
+    },
+    {
+      "type": "java",
+      "name": "Debug AmazonSearchProduct (@Test)",
+      "request": "launch",
+      "mainClass": "org.testng.TestNG",
+      "args": "-testclass com.learn.amazon.AmazonSearchProduct",
+      "projectName": "firstcry-automation",
+      "shortenCommandLine": "argfile",
+      "preLaunchTask": "maven-test-compile"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "maven-test-compile",
+      "type": "shell",
+      "command": "mvn test-compile -q",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "JAVA_HOME": "/opt/homebrew/opt/openjdk@17"
+        }
+      }
+    }
+  ]
+}
