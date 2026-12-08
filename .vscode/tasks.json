@@ -2,13 +2,30 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "maven-test-compile",
+      "label": "maven-compile",
       "type": "shell",
-      "command": "mvn test-compile -q",
+      "command": "mvn compile -q",
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
           "JAVA_HOME": "/opt/homebrew/opt/openjdk@17"
+        }
+      }
+    },
+    {
+      "label": "amazon-search-debug-wait",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/debug-amazon-search.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Listening for transport"
         }
       }
     }

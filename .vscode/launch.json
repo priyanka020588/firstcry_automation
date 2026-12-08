@@ -3,29 +3,36 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Debug AmazonSearchProduct (main)",
+      "name": "AmazonSearchProduct",
+      "request": "launch",
+      "mainClass": "com.learn.amazon.AmazonSearchProduct",
+      "projectName": "com.firstcry-firstcry-automation"
+    },
+    {
+      "type": "java",
+      "name": "Attach AmazonSearchProduct (port 5005) — use this if direct debug fails",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005,
+      "preLaunchTask": "amazon-search-debug-wait"
+    },
+    {
+      "type": "java",
+      "name": "Debug AmazonSearchProduct",
       "request": "launch",
       "mainClass": "com.learn.amazon.AmazonSearchProduct",
       "projectName": "firstcry-automation",
       "shortenCommandLine": "argfile",
-      "preLaunchTask": "maven-test-compile"
+      "preLaunchTask": "maven-compile"
     },
     {
       "type": "java",
-      "name": "Attach to Java (port 5005)",
-      "request": "attach",
-      "hostName": "localhost",
-      "port": 5005
-    },
-    {
-      "type": "java",
-      "name": "Debug AmazonSearchProduct (@Test)",
+      "name": "Debug AmazonClickFirstProduct",
       "request": "launch",
-      "mainClass": "org.testng.TestNG",
-      "args": "-testclass com.learn.amazon.AmazonSearchProduct",
+      "mainClass": "com.learn.amazon.AmazonClickFirstProduct",
       "projectName": "firstcry-automation",
       "shortenCommandLine": "argfile",
-      "preLaunchTask": "maven-test-compile"
+      "preLaunchTask": "maven-compile"
     }
   ]
 }

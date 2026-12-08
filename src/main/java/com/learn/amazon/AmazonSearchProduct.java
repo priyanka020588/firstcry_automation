@@ -4,26 +4,15 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
-import org.testng.Assert;
-import org.testng.annotations.Test;
 
 import java.util.ArrayList;
 
 /**
- * Beginner flow: open Amazon, search Laptop, list first 10 titles.
+ * Practice script (main only): open Amazon, search Laptop, list first 10 titles.
  */
 public class AmazonSearchProduct {
 
-  @Test
-  public void searchLaptopAndListFirstTenProducts() {
-    runSearchFlow();
-  }
-
   public static void main(String[] args) {
-    runSearchFlow();
-  }
-
-  static void runSearchFlow() {
     try (Playwright playwright = Playwright.create()) {
       Browser browser = playwright.chromium().launch(
           new BrowserType.LaunchOptions().setHeadless(false));
@@ -49,8 +38,10 @@ public class AmazonSearchProduct {
         System.out.println("- " + name);
       }
 
-      Assert.assertFalse(productNames.isEmpty(),
-          "No products found. Check for captcha in the browser.");
+      if (productNames.isEmpty()) {
+        throw new IllegalStateException(
+            "No products found. Check for captcha in the browser.");
+      }
 
       browser.close();
     }
