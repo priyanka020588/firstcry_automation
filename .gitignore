@@ -1,0 +1,3 @@
+target/
+credentials.properties
+.DS_Store
